@@ -31,7 +31,7 @@ npm run deploy
 ```
 
 O script `deploy` roda o build e publica a pasta `dist` no projeto
-`hacklab-b5j` do Cloudflare Pages. O terminal mostra a URL final,
+`hacklab` do Cloudflare Pages. O terminal mostra a URL final,
 `https://hacklab-b5j.pages.dev`. Para usar outro nome de projeto, altere o
 `--project-name` em `package.json` ou publique manualmente:
 
@@ -50,7 +50,7 @@ No GitHub, em **Settings → Secrets and variables → Actions**:
 | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | secret | token com permissão **Cloudflare Pages: Edit** |
 | `CLOUDFLARE_ACCOUNT_ID` | secret | ID da conta Cloudflare |
-| `CLOUDFLARE_PAGES_PROJECT` | variable (opcional) | nome do projeto Pages (padrão `hacklab-b5j`) |
+| `CLOUDFLARE_PAGES_PROJECT` | variable (opcional) | nome do projeto Pages (padrão `hacklab`) |
 
 Crie o token em **My Profile → API Tokens → Create Token**, usando o modelo
 **Edit Cloudflare Workers**/Pages e restringindo à sua conta.

@@ -283,6 +283,7 @@ export function LoginScreen({ mode = "public" }: { mode?: "public" | "gate" }) {
               )}
             </div>
 
+            <div
               className="mt-5 flex items-center justify-center gap-3 border-t pt-4 text-[10.5px] sm:gap-4 sm:text-[11px]"
               style={{ borderColor: "var(--separator)", color: "var(--text3)" }}>
               <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Svg name="lock" size={12} strokeWidth={2} /> Sessão na borda</span>
