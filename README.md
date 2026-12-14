@@ -14,6 +14,14 @@ O app tem duas rotas:
 - `/` — tela pública de entrada (marca, explicação e botão de login);
 - `/app` — área do HackLab, protegida pelo Cloudflare Access.
 
+## No ar
+
+- Site público: <https://hacklab-b5j.pages.dev/>
+- Área protegida: <https://hacklab-b5j.pages.dev/app>
+- Projeto Pages: `hacklab` (subdomínio `hacklab-b5j.pages.dev`)
+- Time do Zero Trust: `hacklab-julianadev.cloudflareaccess.com`
+- Repositório: <https://github.com/Julianadev/hacklab>
+
 Quem tenta abrir `/app` sem sessão é redirecionado pelo Cloudflare para o
 login (One-time PIN ou provedor de identidade configurado). Depois de
 autenticar, o app mostra o e-mail da conta no perfil e oferece **Sair**.
@@ -58,24 +66,29 @@ Crie o token em **My Profile → API Tokens → Create Token**, usando o modelo
 ## Ativar o login com Cloudflare Access
 
 O plano gratuito do Cloudflare Zero Trust cobre até 50 usuários e inclui
-One-time PIN por e-mail. Passo a passo:
+One-time PIN por e-mail. A configuração atual:
 
-1. Abra <https://one.dash.cloudflare.com> e ative o **Zero Trust**,
-   escolhendo um nome de time (ex.: `hacklab`).
-2. Em **Settings → Authentication → Login methods**, deixe **One-time PIN**
-   habilitado (ou configure Google/GitHub como provedor).
-3. Vá em **Access → Applications → Add an application → Self-hosted**:
-   - **Application name:** `HackLab`
-   - **Domain:** `hacklab-b5j.pages.dev` (o seu domínio real do Pages)
-   - **Path:** `app`
-   - **Session duration:** `24 hours`
-   - **Policy:** `Allow` → **Emails** → os e-mails autorizados
-4. Salve e abra `https://hacklab-b5j.pages.dev/app`.
+| Item | Valor |
+| --- | --- |
+| Organização | `HackLab` |
+| Time | `hacklab-julianadev.cloudflareaccess.com` |
+| Aplicativo | `HackLab` (`self_hosted`) |
+| Destino | `hacklab-b5j.pages.dev/app*` |
+| Sessão | `24h` |
+| Política | **Allow** → e-mail `juramos266@gmail.com` |
+| Login | **One-time PIN** (código enviado por e-mail) |
 
-O caminho `app` protege `/app` e suas subrotas; `/` continua público para a
-tela de entrada. Se você usar um domínio próprio, repita o app para o novo
+O caminho `app*` protege `/app`, `/app/` e qualquer subrota; `/` continua
+público para a tela de entrada. Para liberar outra pessoa, adicione o e-mail
+na política **HackLab acesso** em **Zero Trust → Access → Policies**.
+
+Se você usar um domínio próprio, crie outro aplicativo Access para o novo
 domínio — o endereço `*.pages.dev` continua existindo e também precisa de
 proteção.
+
+Para reconfigurar do zero pelo painel: **Zero Trust → Access → Applications →
+Add an application → Self-hosted**, use os valores da tabela acima e escolha
+**One-time PIN** como método de login.
 
 ### Configurar pela API (opcional)
 
@@ -102,6 +115,12 @@ Manage**, dá para ajustar nome da organização, logo, textos de cabeçalho e
 rodapé e cor de fundo. O script acima já tenta aplicar logo, nome e cores do
 HackLab. Páginas de login totalmente em HTML/Liquid exigem plano pago do
 Zero Trust; a tela personalizada básica é suficiente para o HackLab.
+
+A configuração atual usa logo `https://hacklab-b5j.pages.dev/icon.webp`,
+fundo `#05060a`, texto `#F5F6FA` e rodapé “Acesso restrito - HackLab”. Os
+textos fixos da página da Cloudflare (“Log in to HackLab”, “Email”, “Send
+login code”) são em inglês e só mudam com uma página de login personalizada
+(plano pago). O app em si continua todo em português.
 
 ## Rodar no computador
 
@@ -157,8 +176,11 @@ Consequências importantes:
   `/app`. A checagem feita no React é apenas de interface (saudação, perfil,
   botão sair); a barreira real é o Access.
 - `public/_headers` envia CSP restritiva, `nosniff`, proteção contra iframe,
-  `Permissions-Policy`, COOP/CORP e cache longo apenas para `/assets/*`.
-- `public/_redirects` mantém o fallback de SPA para `/app` e rotas internas.
+  `Permissions-Policy`, COOP e cache longo apenas para `/assets/*`. O
+  `icon.webp` libera `Cross-Origin-Resource-Policy: cross-origin` porque é
+  carregado como logo na tela de login do Access.
+- `public/_redirects` mantém apenas o fallback de SPA (`/* → /index.html`).
+  Uma regra explícita para `/app` fazia o Pages responder `308` para `/`.
 - O app é estático: os arquivos em `/assets/*` são públicos e não devem
   conter segredos. Os dados pessoais nunca entram no bundle — ficam no
   `localStorage`.

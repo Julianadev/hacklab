@@ -19,6 +19,16 @@ Não existe servidor próprio nesta versão:
 - `/` — tela pública de entrada; não mostra conteúdo do app.
 - `/app` — aplicativo completo, protegido pelo Cloudflare Access na borda.
 
+Configuração em produção:
+
+- Pages: projeto `hacklab`, em `https://hacklab-b5j.pages.dev`.
+- Zero Trust: time `hacklab-julianadev.cloudflareaccess.com`.
+- Aplicativo Access `HackLab` para `hacklab-b5j.pages.dev/app*` (cobre
+  `/app`, `/app/` e subrotas), sessão de `24h`.
+- Política **Allow** por e-mail; login por **One-time PIN**.
+- `/assets/*` e `/icon.webp` continuam públicos; o Access protege a rota do
+  app, não os arquivos estáticos.
+
 Fluxo:
 
 1. O visitante abre `/app` sem sessão e a Cloudflare redireciona para o login
@@ -64,8 +74,10 @@ No Cloudflare Pages:
 - build `npm run build`, saída `dist`;
 - `public/_redirects` mantém o fallback de SPA para `/app` e rotas internas;
 - `public/_headers` envia Content-Security-Policy, `nosniff`, proteção contra
-  iframe, `Permissions-Policy`, COOP/CORP e cache longo apenas para
-  `/assets/*` (arquivos com hash no nome);
+  iframe, `Permissions-Policy`, COOP e cache longo apenas para `/assets/*`
+  (arquivos com hash no nome). O `icon.webp` usa
+  `Cross-Origin-Resource-Policy: cross-origin` para poder ser exibido na tela
+  de login do Access;
 - o workflow do GitHub Actions publica a cada push na branch principal.
 
 O `vercel.json` é mantido como alternativa de publicação na Vercel, com os

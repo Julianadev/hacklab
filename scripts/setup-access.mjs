@@ -3,7 +3,7 @@
 // Uso (PowerShell):
 //   $env:CLOUDFLARE_API_TOKEN="..."       # token com Access: Apps and Policies (Edit)
 //   $env:CLOUDFLARE_ACCOUNT_ID="..."
-//   $env:HACKLAB_DOMAIN="hacklab.pages.dev"
+//   $env:HACKLAB_DOMAIN="hacklab-b5j.pages.dev"
 //   $env:HACKLAB_ALLOWED_EMAILS="voce@email.com,outra@email.com"
 //   npm run access:setup
 //
@@ -12,7 +12,7 @@
 //
 // Opcionais:
 //   HACKLAB_APP_NAME          nome do app no Access (padrão: HackLab)
-//   HACKLAB_APP_PATH          caminho protegido (padrão: app)
+//   HACKLAB_APP_PATH          caminho protegido (padrão: app*, cobre /app e subrotas)
 //   HACKLAB_SESSION_DURATION  duração da sessão (padrão: 24h)
 //   HACKLAB_BRAND_LOGIN=0     desliga a personalização da tela de login
 //   CLOUDFLARE_ACCOUNT_ID     também pode vir de um .env (não versionado)
@@ -42,7 +42,8 @@ loadDotEnv();
 const token = process.env.CLOUDFLARE_API_TOKEN;
 const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
 const appName = process.env.HACKLAB_APP_NAME || "HackLab";
-const appPath = (process.env.HACKLAB_APP_PATH || "app").replace(/^\/+|\/+$/g, "");
+// O curinga cobre /app, /app/ e subrotas. Use "app" para proteger só /app.
+const appPath = (process.env.HACKLAB_APP_PATH || "app*").replace(/^\/+|\/+$/g, "");
 const sessionDuration = process.env.HACKLAB_SESSION_DURATION || "24h";
 const rawDomain = process.env.HACKLAB_DOMAIN || "";
 const emails = (process.env.HACKLAB_ALLOWED_EMAILS || "")
@@ -108,11 +109,28 @@ try {
   );
 }
 
-// 2. Reaproveita o app se já existir.
+// 2. Garante um método de login. O One-time PIN já vem pronto na Cloudflare.
+let idps = (await api("GET", `/accounts/${accountId}/access/identity_providers?per_page=100`)) ?? [];
+if (!idps.some((idp) => idp.type === "onetimepin")) {
+  const otp = await api("POST", `/accounts/${accountId}/access/identity_providers`, {
+    name: "One-time PIN",
+    type: "onetimepin",
+    config: {},
+  });
+  idps = [...idps, otp];
+  console.log("✓ Login por One-time PIN criado");
+} else {
+  console.log("✓ Login por One-time PIN já estava ativo");
+}
+
+// 3. Reaproveita o app se já existir.
 const existing = await api("GET", `/accounts/${accountId}/access/apps?per_page=100`);
-const already = (existing ?? []).find(
-  (app) => app.domain === securedDomain || app.domain === `https://${securedDomain}`,
-);
+const already = (existing ?? []).find((app) => {
+  const domains = [app.domain, ...(app.self_hosted_domains ?? [])]
+    .filter(Boolean)
+    .map((value) => value.replace(/^https?:\/\//i, ""));
+  return domains.includes(securedDomain);
+});
 
 let app = already;
 if (already) {
@@ -126,6 +144,7 @@ if (already) {
     app_launcher_visible: false,
     auto_redirect_to_identity: false,
     http_only_cookie_attribute: true,
+    allowed_idps: idps.map((idp) => idp.id),
     policies: [
       {
         name: "Permitir e-mails autorizados",
@@ -138,16 +157,16 @@ if (already) {
   console.log(`✓ App criado: ${app.name} (${app.id})`);
 }
 
-// 3. Personalização da tela de login (nome, logo e cores do HackLab).
+// 4. Personalização da tela de login (nome, logo e cores do HackLab).
 if (process.env.HACKLAB_BRAND_LOGIN !== "0") {
   try {
     await api("PATCH", `/accounts/${accountId}/access/organizations`, {
       login_design: {
-        background_color: "#000000",
-        text_color: "#ffffff",
+        background_color: "#05060a",
+        text_color: "#F5F6FA",
         logo_path: `https://${host}/icon.webp`,
-        header_text: "HackLab",
-        footer_text: "Acesso restrito · uso educacional em ambiente autorizado",
+        header_text: "",
+        footer_text: "Acesso restrito - HackLab",
       },
     });
     console.log("✓ Tela de login personalizada (HackLab)");
@@ -157,5 +176,5 @@ if (process.env.HACKLAB_BRAND_LOGIN !== "0") {
 }
 
 console.log(`\n✓ Pronto. Abra https://${securedDomain} para testar o login.`);
-console.log("  Se o One-time PIN não aparecer, ative em Zero Trust → Settings → Authentication → Login methods.");
-console.log("  Publicações novas em /app exigem a mesma sessão; / continua sendo a tela de entrada.\n");
+console.log("  A tela do Access é da Cloudflare e fica em inglês; o app é em português.");
+console.log("  / continua sendo a tela pública de entrada.\n");
