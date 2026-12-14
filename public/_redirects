@@ -1,0 +1,5 @@
+# SPA do HackLab no Cloudflare Pages.
+# /app é a rota protegida pelo Cloudflare Access (configurada no painel).
+/app      /index.html   200
+/app/*    /index.html   200
+/*        /index.html   200

@@ -1,0 +1,19 @@
+{
+  "name": "HackLab — Segurança da Informação",
+  "short_name": "HackLab",
+  "description": "Central em português para Red Team, Blue Team/SOC, OSINT e defesa contra agentes de IA.",
+  "lang": "pt-BR",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/icon.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+}
+
+/* HackLab — Liquid Glass (iOS 27): vidro translúcido, blur + saturação,
+   brilho especular na borda superior, cantos bem arredondados, fonte do
+   sistema. Escuro elegante por padrão; claro opcional via data-theme. */
+
+.hacklab {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: clip;
+}
+.hacklab[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --text: #ffffff;
+  --text2: rgba(235, 235, 245, 0.62);
+  --text3: rgba(235, 235, 245, 0.36);
+  --glass: rgba(255, 255, 255, 0.09);
+  --glass2: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --specular: rgba(255, 255, 255, 0.35);
+  --separator: rgba(255, 255, 255, 0.09);
+  --fill: rgba(120, 120, 128, 0.24);
+  --sheet: rgba(28, 28, 34, 0.82);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  background:
+    radial-gradient(560px 380px at 85% -60px, rgba(10, 132, 255, 0.28), transparent 65%),
+    radial-gradient(520px 420px at -120px 18%, rgba(191, 90, 242, 0.20), transparent 65%),
+    radial-gradient(640px 460px at 110% 62%, rgba(48, 209, 88, 0.14), transparent 65%),
+    radial-gradient(520px 420px at 8% 96%, rgba(255, 55, 95, 0.13), transparent 65%),
+    #000000;
+  color: var(--text);
+}
+.hacklab[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f2f7;
+  --text: #1c1c1e;
+  --text2: rgba(60, 60, 67, 0.62);
+  --text3: rgba(60, 60, 67, 0.34);
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass2: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --specular: rgba(255, 255, 255, 0.95);
+  --separator: rgba(60, 60, 67, 0.12);
+  --fill: rgba(120, 120, 128, 0.16);
+  --sheet: rgba(248, 248, 252, 0.86);
+  --shadow: 0 18px 50px rgba(31, 38, 80, 0.16);
+  background:
+    radial-gradient(560px 380px at 85% -60px, rgba(10, 132, 255, 0.22), transparent 65%),
+    radial-gradient(520px 420px at -120px 18%, rgba(191, 90, 242, 0.16), transparent 65%),
+    radial-gradient(640px 460px at 110% 62%, rgba(48, 209, 88, 0.14), transparent 65%),
+    radial-gradient(520px 420px at 8% 96%, rgba(255, 159, 10, 0.14), transparent 65%),
+    #f2f2f7;
+  color: var(--text);
+}
+
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow);
+}
+.glass-soft {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--specular);
+}
+.glass-strong {
+  background: var(--glass2);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow);
+}
+
+.large-title {
+  font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em;
+}
+.section-label {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+  text-transform: uppercase; color: var(--text2);
+  padding: 0 16px; margin-bottom: 8px;
+}
+.group-list { border-radius: 22px; overflow: hidden; }
+.row-sep { position: relative; }
+.row-sep::after {
+  content: ""; position: absolute; left: 62px; right: 0; bottom: 0;
+  height: 0.5px; background: var(--separator);
+}
+.row-sep:last-child::after { display: none; }
+.icon-tile {
+  width: 34px; height: 34px; border-radius: 9px; flex: none;
+  display: grid; place-items: center; color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 12px rgba(0,0,0,.25);
+}
+.chip {
+  border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600;
+  white-space: nowrap; transition: all .25s cubic-bezier(.32,.72,.24,1);
+}
+.seg {
+  display: flex; padding: 3px; border-radius: 999px; gap: 2px;
+}
+.seg button {
+  flex: 1; border-radius: 999px; padding: 7px 6px; font-size: 14px; font-weight: 600;
+  color: var(--text2); transition: all .3s cubic-bezier(.32,.72,.24,1); min-height: 36px;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--glass2); color: var(--text);
+  box-shadow: inset 0 1px 0 var(--specular), 0 4px 14px rgba(0,0,0,.22);
+}
+.pressable { transition: transform .18s cubic-bezier(.32,.72,.24,1), opacity .18s; }
+.pressable:active { transform: scale(0.975); opacity: .88; }
+
+@keyframes sheet-up {
+  from { transform: translateY(56px) scale(.985); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise-in {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes card-flip {
+  from { transform: rotateY(88deg); opacity: .4; }
+  to { transform: rotateY(0); opacity: 1; }
+}
+.sheet-anim { animation: sheet-up .42s cubic-bezier(.32,.72,.24,1) both; }
+.fade-anim { animation: fade-in .3s ease both; }
+.rise { animation: rise-in .5s cubic-bezier(.32,.72,.24,1) both; }
+.flip { animation: card-flip .38s cubic-bezier(.32,.72,.24,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .sheet-anim, .fade-anim, .rise, .flip { animation: none; }
+  .pressable { transition: none; }
+}
+
+/* Modo Privacidade: texto que ela digitou/colou fica borrado na tela
+   (print não mostra IP/alvo) e só aparece enquanto o campo está focado. */
+.privacy-blur { transition: filter .25s ease; }
+.privacy-blur:not(:focus) { filter: blur(6px); }
+
+.hacklab input, .hacklab textarea { outline: none; }
+.hacklab input::placeholder, .hacklab textarea::placeholder { color: var(--text3); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
