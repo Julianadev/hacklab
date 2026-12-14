@@ -125,7 +125,7 @@ export function LoginScreen({ mode = "public" }: { mode?: "public" | "gate" }) {
   const [leaving, setLeaving] = useState(false);
   const checking = session.status === "checking";
   const authed = session.status === "authenticated";
-  const unavailable = session.status === "unavailable";
+  const unavailable = mode === "gate" && session.status === "unavailable";
   const gate = mode === "gate";
 
   const openApp = () => {
@@ -155,7 +155,7 @@ export function LoginScreen({ mode = "public" }: { mode?: "public" | "gate" }) {
         </span>
       </header>
 
-      <main className="relative z-10 mx-auto grid w-full max-w-[1120px] flex-1 items-center gap-10 px-5 py-8 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:py-12">
+      <main className="relative z-10 mx-auto grid w-full max-w-[1120px] flex-1 grid-cols-1 items-center gap-10 px-5 py-8 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:py-12">
         <section className="hidden lg:block">
           <span className="glass-soft inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-semibold"
             style={{ color: "var(--text2)" }}>
@@ -192,7 +192,7 @@ export function LoginScreen({ mode = "public" }: { mode?: "public" | "gate" }) {
           </p>
         </section>
 
-        <section className="mx-auto w-full max-w-[430px]">
+        <section className="mx-auto w-full min-w-0 max-w-[430px]">
           <div className="glass rounded-[34px] p-6 sm:p-7">
             <div className="flex items-start justify-between gap-3">
               <span className="grid h-14 w-14 place-items-center rounded-[18px] text-white"

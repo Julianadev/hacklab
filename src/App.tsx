@@ -882,7 +882,8 @@ function Home({ ctx }: { ctx: Ctx }) {
               ["País do login", session.identity?.geo?.country ?? "não informado"],
               ["Sessão", session.status === "authenticated" ? "Ativa neste navegador" : "Expirada"],
             ].map(([label, value], index) => (
-              <div key={label} className={`flex items-start justify-between gap-4 px-4 py-3 ${index < 2 ? "row-sep" : ""}`}>
+              <div key={label} className={`flex items-start justify-between gap-4 px-4 py-3 ${index < 2 ? "border-b" : ""}`}
+                style={{ borderColor: "var(--separator)" }}>
                 <span className="text-[14px]" style={{ color: "var(--text2)" }}>{label}</span>
                 <span className="text-right text-[14px] font-medium">{value}</span>
               </div>
