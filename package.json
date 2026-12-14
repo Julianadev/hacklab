@@ -10,8 +10,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name hacklab",
-    "deploy:preview": "npm run build && wrangler pages deploy dist --project-name hacklab --branch preview",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name hacklab-b5j",
+    "deploy:preview": "npm run build && wrangler pages deploy dist --project-name hacklab-b5j --branch preview",
     "access:setup": "node scripts/setup-access.mjs",
     "typecheck": "tsc --noEmit"
   },

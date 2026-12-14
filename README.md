@@ -31,8 +31,8 @@ npm run deploy
 ```
 
 O script `deploy` roda o build e publica a pasta `dist` no projeto
-`hacklab` do Cloudflare Pages. O terminal mostra a URL final, parecida com
-`https://hacklab.pages.dev`. Para usar outro nome de projeto, altere o
+`hacklab-b5j` do Cloudflare Pages. O terminal mostra a URL final,
+`https://hacklab-b5j.pages.dev`. Para usar outro nome de projeto, altere o
 `--project-name` em `package.json` ou publique manualmente:
 
 ```bash
@@ -50,7 +50,7 @@ No GitHub, em **Settings → Secrets and variables → Actions**:
 | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | secret | token com permissão **Cloudflare Pages: Edit** |
 | `CLOUDFLARE_ACCOUNT_ID` | secret | ID da conta Cloudflare |
-| `CLOUDFLARE_PAGES_PROJECT` | variable (opcional) | nome do projeto Pages (padrão `hacklab`) |
+| `CLOUDFLARE_PAGES_PROJECT` | variable (opcional) | nome do projeto Pages (padrão `hacklab-b5j`) |
 
 Crie o token em **My Profile → API Tokens → Create Token**, usando o modelo
 **Edit Cloudflare Workers**/Pages e restringindo à sua conta.
@@ -66,11 +66,11 @@ One-time PIN por e-mail. Passo a passo:
    habilitado (ou configure Google/GitHub como provedor).
 3. Vá em **Access → Applications → Add an application → Self-hosted**:
    - **Application name:** `HackLab`
-   - **Domain:** `hacklab.pages.dev` (o seu domínio real do Pages)
+   - **Domain:** `hacklab-b5j.pages.dev` (o seu domínio real do Pages)
    - **Path:** `app`
    - **Session duration:** `24 hours`
    - **Policy:** `Allow` → **Emails** → os e-mails autorizados
-4. Salve e abra `https://hacklab.pages.dev/app`.
+4. Salve e abra `https://hacklab-b5j.pages.dev/app`.
 
 O caminho `app` protege `/app` e suas subrotas; `/` continua público para a
 tela de entrada. Se você usar um domínio próprio, repita o app para o novo
@@ -84,7 +84,7 @@ Se preferir automatizar a criação do app e da política:
 ```powershell
 $env:CLOUDFLARE_API_TOKEN="token com Access: Apps and Policies — Edit"
 $env:CLOUDFLARE_ACCOUNT_ID="id-da-conta"
-$env:HACKLAB_DOMAIN="hacklab.pages.dev"
+$env:HACKLAB_DOMAIN="hacklab-b5j.pages.dev"
 $env:HACKLAB_ALLOWED_EMAILS="voce@email.com,outra@email.com"
 npm run access:setup
 ```
