@@ -1,7 +1,5 @@
-/*
-  Cloudflare Pages — cabeçalhos de segurança.
-  O login em si acontece na borda (Cloudflare Access) antes da página /app.
-*/
+# Cloudflare Pages — cabeçalhos de segurança.
+# O login em si acontece na borda (Cloudflare Access) antes da página /app.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
   Referrer-Policy: strict-origin-when-cross-origin
